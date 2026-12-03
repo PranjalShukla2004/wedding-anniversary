@@ -121,6 +121,7 @@ window.INVITATION = {"couple": {"groom": "Dheeraj Srivastava", "bride": "Shashi 
     }
 
     function openBook(instant = false) {
+      if (!audio && !book.classList.contains("is-open")) startMusic();
       if (instant || motionOff()) book.classList.add("is-instant");
       if (book.classList.contains("is-open") || instant || motionOff()) {
         clearTimeout(bookTransition);
@@ -482,8 +483,7 @@ window.INVITATION = {"couple": {"groom": "Dheeraj Srivastava", "bride": "Shashi 
       musicStatus.textContent = "Wedding music is unavailable.";
     }
 
-    if (!config.music.file) musicUnavailable();
-    music.addEventListener("click", async () => {
+    async function startMusic() {
       if (music.getAttribute("aria-disabled") === "true") return;
       if (!audio) {
         audio = new Audio(config.music.file);
@@ -492,10 +492,6 @@ window.INVITATION = {"couple": {"groom": "Dheeraj Srivastava", "bride": "Shashi 
         audio.addEventListener("playing", () => labelMusic("Pause wedding music", true));
         audio.addEventListener("pause", () => labelMusic("Play wedding music"));
         audio.addEventListener("error", musicUnavailable);
-      }
-      if (!audio.paused) {
-        audio.pause();
-        return;
       }
       try {
         await audio.play();
@@ -506,6 +502,12 @@ window.INVITATION = {"couple": {"groom": "Dheeraj Srivastava", "bride": "Shashi 
         if (error.name === "NotSupportedError") musicUnavailable();
         else musicStatus.textContent = "Music could not start. Press the music button to try again.";
       }
+    }
+
+    if (!config.music.file) musicUnavailable();
+    music.addEventListener("click", () => {
+      if (audio && !audio.paused) audio.pause();
+      else startMusic();
     });
 
     const copyStatus = byId("copy-status");
