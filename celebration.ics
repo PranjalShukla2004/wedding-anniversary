@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golden Anniversary//Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dheeraj-shashi-20270117@golden-anniversary.local
+DTSTAMP:20261203T192622Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Dheeraj & Shashi | 50th Wedding Anniversary – Golden Jubilee Cele
+ bration
+LOCATION:Emerald Banquet\, Raj Nagar Extension\, Ghaziabad\, Uttar Pradesh\
+ , India.
+DESCRIPTION:Join us in celebrating five decades of love\, laughter and toge
+ therness on 17 January 2027.\n\nhttps://maps.app.goo.gl/2mEC9V4zARbiT2g87
+URL:https://maps.app.goo.gl/2mEC9V4zARbiT2g87
+END:VEVENT
+END:VCALENDAR
